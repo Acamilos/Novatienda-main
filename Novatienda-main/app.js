@@ -338,19 +338,36 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => {
             switch (chatStep) {
                 case 1:
-                    userData.nombre = texto;
-                    botMessage(`Mucho gusto, ${userData.nombre}. ¿Cuántos años tienes?`);
-                    chatStep = 2;
+                    // Validación de Nombre (debe ser texto, no número)
+                    if (!isNaN(texto) || texto.length < 2) {
+                        botMessage("Eso no parece un nombre válido. Dime un nombre verdadero, por favor:");
+                    } else {
+                        userData.nombre = texto;
+                        botMessage(`Mucho gusto, ${userData.nombre}. ¿Cuántos años tienes?`);
+                        chatStep = 2;
+                    }
                     break;
                 case 2:
-                    userData.edad = texto;
-                    botMessage(`¡Perfecto! ¿Cuál es tu estatura aproximada? (Ej: 1.75m)`);
-                    chatStep = 3;
+                    // Validación de Edad (debe ser un número razonable)
+                    if (isNaN(texto) || Number(texto) <= 0 || Number(texto) > 120) {
+                        botMessage("Eso no es una edad o año válido. Por favor, dime cuántos años tienes en números (Ej: 20):");
+                    } else {
+                        userData.edad = texto;
+                        botMessage(`¡Perfecto! ¿Cuál es tu estatura aproximada? (Ej: 1.75m)`);
+                        chatStep = 3;
+                    }
                     break;
                 case 3:
-                    userData.estatura = texto;
-                    botMessage(`Entendido. ¿Cómo defines tu estilo al vestir? (Ej: Urbano, Oversize / Baggy, Casual, Elegante)`);
-                    chatStep = 4;
+                    // Validación de Estatura (limpiamos la 'm' si la ponen, ej: "1.75m" o "1,75" a número)
+                    let estaturaLimpia = parseFloat(texto.replace('m', '').replace(',', '.'));
+                    
+                    if (isNaN(estaturaLimpia) || estaturaLimpia <= 0.5 || estaturaLimpia > 2.5) {
+                        botMessage("Eso no parece una estatura válida. Por favor, escribe un valor claro (Ej: 1.75m o 1.75):");
+                    } else {
+                        userData.estatura = texto;
+                        botMessage(`Entendido. ¿Cómo defines tu estilo al vestir? (Ej: Urbano, Oversize / Baggy, Casual, Elegante)`);
+                        chatStep = 4;
+                    }
                     break;
                 case 4:
                     userData.estilo = texto.toLowerCase();
@@ -363,9 +380,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         } else if (userData.estilo.includes('mujer') || userData.estilo.includes('vestido')) {
                             botMessage(`¡Tengo excelentes opciones para ti en nuestra sección de mujeres! Redirigiendo...`);
                             setTimeout(() => { window.location.href = "mujer.html"; }, 2000);
-                        } else {
+                        } else if (userData.estilo.includes('casual') || userData.estilo.includes('elegante') || userData.estilo.includes('hombre')) {
                             botMessage(`¡Tenemos prendas ideales para tu estilo! Te llevo a la tienda principal.`);
                             setTimeout(() => { window.location.href = "hombre.html"; }, 2000);
+                        } else {
+                            botMessage(`No sé a qué te refieres con eso. No reconozco ese estilo. Intenta con: Urbano, Oversize, Casual o Elegante.`);
                         }
                     }, 1500);
                     break;
