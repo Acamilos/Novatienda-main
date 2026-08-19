@@ -1,0 +1,97 @@
+/* Estilos específicos para el modo oscuro */
+body.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+body.dark-mode .navbar, 
+body.dark-mode .cart-sidebar, 
+body.dark-mode .modal-content {
+    background-color: #1f1f1f;
+}
+
+body.dark-mode .product-card {
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+/* --- Corrección del Buscador en Modo Oscuro --- */
+body.dark-mode #search-container {
+    background-color: #1f1f1f;
+    border-bottom: 1px solid #333;
+}
+
+body.dark-mode #search-input {
+    background-color: #121212;
+    color: #ffffff;
+    border: 2px solid #6a1b9a;
+}
+
+/* Opcional: Asegurar que mantenga el estilo oscuro al escribir o hacer clic */
+body.dark-mode #search-input:focus {
+    background-color: #121212;
+    color: #ffffff;
+    border-color: #9c27b0;
+}
+
+/* --- Corrección de enlaces y hover en Modo Oscuro --- */
+body.dark-mode .menu a {
+    color: #ffffff !important;
+}
+
+body.dark-mode .menu a:hover, 
+body.dark-mode .menu a.active {
+    color: #ffffff !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6); /* Un sutil brillo blanco para que se note el hover */
+}
+
+body.dark-mode .category-card {
+    background: rgba(30, 30, 30, 0.65); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .category-card:hover {
+    background: rgba(40, 40, 40, 0.85);
+}
+
+body.dark-mode .category-card h3 {
+    color: #ffffff;
+}
+
+body.dark-mode #search-container {
+    background-color: #1f1f1f;
+    border-bottom: 1px solid #333;
+}
+
+body.dark-mode #search-input {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+body.dark-mode #search-input:focus {
+    background-color: #2a2a2a;
+}
+
+body.dark-mode .search-cancel-btn {
+    color: #ffffff;
+}
+
+body.dark-mode .popular-title {
+    color: #aaa;
+}
+
+body.dark-mode .search-tag {
+    background-color: #2a2a2a;
+    color: #ffffff;
+}
+
+body.dark-mode .search-tag:hover {
+    background-color: #3a3a3a;
+}
+
+body.dark-mode #no-results-message h2 { color: #ffffff; }
+body.dark-mode #no-results-message p { color: #aaa; }
+

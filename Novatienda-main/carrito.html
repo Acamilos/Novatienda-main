@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carrito | Novatienda</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="dark-mode.css" id="dark-mode-style" disabled>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html">Novatienda</a></div>
+        <div class="icons">
+            <a href="index.html" style="text-decoration: none; color: inherit; font-size: 14px; font-weight: 600;">← Volver a la tienda</a>
+            <i class="fa-solid fa-moon" id="dark-mode-toggle"></i>
+        </div>
+    </nav>
+</header>
+
+<main style="max-width: 1200px; margin: 40px auto; padding: 0 20px;">
+    <h2 style="font-size: 28px; margin-bottom: 25px; color: #1e293b;">Tu Carrito de Compras</h2>
+    
+    <div class="cart-page-container" style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+        
+        <!-- Tabla de productos del carrito -->
+        <div class="cart-items-section" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #e2e8f0; text-align: left; color: #64748b; font-size: 14px;">
+                        <th style="padding-bottom: 12px;">PRODUCTO</th>
+                        <th style="padding-bottom: 12px;">PRECIO</th>
+                        <th style="padding-bottom: 12px;">CANTIDAD</th>
+                        <th style="padding-bottom: 12px;">TOTAL</th>
+                        <th style="padding-bottom: 12px;"></th>
+                    </tr>
+                </thead>
+                <tbody id="cart-page-items">
+                    <!-- Los productos se cargan dinámicamente con JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Panel derecho: Resumen y Datos de Pago simulados -->
+        <div class="checkout-right-panel" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); height: fit-content;">
+            <h3 style="font-size: 18px; margin-bottom: 15px; color: #1e293b;">Resumen del Pedido</h3>
+            
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; color: #475569; font-size: 14px;">
+                <span>Subtotal</span> 
+                <span id="summary-subtotal" style="font-weight: bold;">$0 COP</span>
+            </div>
+
+            <!-- Datos de Contacto para Notificaciones (Simulación SMS / Email) -->
+            <div style="margin-bottom: 15px;">
+                <label style="font-size: 12px; font-weight: 600; color: #334155; display: block; margin-bottom: 4px;">Correo Electrónico</label>
+                <input type="email" id="buyer-email" placeholder="tucorreo@email.com" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px;">
+                
+                <label style="font-size: 12px; font-weight: 600; color: #334155; display: block; margin-top: 10px; margin-bottom: 4px;">Teléfono Celular (para SMS)</label>
+                <input type="tel" id="buyer-phone" placeholder="3001234567" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px;">
+            </div>
+
+            <!-- Método de Entrega -->
+            <div style="margin-bottom: 15px;">
+                <label style="font-size: 12px; font-weight: 600; color: #334155; display: block; margin-bottom: 4px;">Método de Entrega</label>
+                <select id="page-delivery-method" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px;">
+                    <option value="shipping">Envío a Domicilio (Incluido)</option>
+                    <option value="store">Recoger en Tienda</option>
+                </select>
+            </div>
+
+            <div id="page-address-group" style="margin-bottom: 15px;">
+                <input type="text" id="page-address" placeholder="Dirección exacta de entrega" style="width: 100%; padding: 10px; margin-bottom: 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px;">
+                <input type="text" id="page-city" placeholder="Ciudad / Municipio" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px;">
+            </div>
+
+            <!-- Método de Pago -->
+            <div style="margin-bottom: 15px;">
+                <label style="font-size: 12px; font-weight: 600; color: #334155; display: block; margin-bottom: 4px;">Método de Pago</label>
+                <select id="payment-gateway-select" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px;">
+                    <option value="PSE">PSE (Débito Bancario)</option>
+                    <option value="Nequi">Nequi / Daviplata</option>
+                    <option value="Tarjeta">Tarjeta Crédito / Débito</option>
+                </select>
+            </div>
+
+            <!-- Selección de Banco Específico -->
+            <div style="margin-bottom: 20px;">
+                <label style="font-size: 12px; font-weight: 600; color: #334155; display: block; margin-bottom: 4px;">Selecciona tu Banco</label>
+                <select id="specific-bank" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px;">
+                    <option value="Bancolombia">Bancolombia</option>
+                    <option value="Nequi">Nequi</option>
+                    <option value="Davivienda">Davivienda</option>
+                    <option value="Banco de Bogotá">Banco de Bogotá</option>
+                    <option value="BBVA">BBVA Colombia</option>
+                </select>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 15px 0;">
+
+            <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: #0f172a; margin-bottom: 20px;">
+                <span>Total a Pagar</span> 
+                <span id="summary-total">$0 COP</span>
+            </div>
+
+            <!-- BOTÓN QUE DISPARA LA PASARELA SIMULADA -->
+            <button onclick="openBankSimulation()" style="width: 100%; background: #000; color: white; border: none; padding: 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; transition: background 0.2s;">
+                Terminar Compra y Pagar
+            </button>
+        </div>
+
+    </div>
+</main>
+
+<!-- MODAL DE PASARELA BANCARIA SIMULADA (Oculto por defecto) -->
+<div id="bank-simulation-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
+    <div style="background: white; width: 420px; padding: 30px; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); font-family: inherit;">
+        
+        <!-- Paso 1: Autenticación Bancaria -->
+        <div id="sim-step-login">
+            <h3 id="modal-bank-title" style="margin-bottom: 5px; color: #1e293b; font-size: 20px;">Pasarela Segura</h3>
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">Ingresa tus credenciales financieras para autorizar la compra.</p>
+            
+            <label style="font-size: 12px; font-weight: 600; color: #334155;">Documento de Identidad / Usuario</label>
+            <input type="text" id="sim-user-doc" placeholder="Ej: 1002345678" style="width: 100%; padding: 10px; margin: 5px 0 15px 0; border: 1px solid #cbd5e1; border-radius: 6px;">
+            
+            <label style="font-size: 12px; font-weight: 600; color: #334155;">Clave Dinámica / Contraseña</label>
+            <input type="password" id="sim-user-pass" placeholder="••••" style="width: 100%; padding: 10px; margin: 5px 0 20px 0; border: 1px solid #cbd5e1; border-radius: 6px;">
+            
+            <button onclick="processBankPayment()" style="width: 100%; background: #16a34a; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer;">Confirmar Compra</button>
+            <button onclick="closeBankSimulation()" style="width: 100%; background: #f1f5f9; color: #475569; border: none; padding: 10px; border-radius: 6px; margin-top: 8px; cursor: pointer;">Cancelar</button>
+        </div>
+
+        <!-- Paso 2: Pantalla de Carga -->
+        <div id="sim-step-loading" style="display: none; text-align: center; padding: 20px;">
+            <div style="border: 4px solid #f3f3f3; border-top: 4px solid #000; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px auto;"></div>
+            <h4 style="color: #1e293b; margin-bottom: 5px;">Procesando transacción...</h4>
+            <p style="font-size: 13px; color: #64748b;">Validando fondos con tu entidad bancaria.</p>
+        </div>
+
+        <!-- Paso 3: Éxito Total -->
+        <div id="sim-step-success" style="display: none; text-align: center; padding: 10px;">
+            <div style="font-size: 50px; color: #16a34a; margin-bottom: 10px;">✅</div>
+            <h3 style="color: #1e293b; margin-bottom: 8px;">¡Pago Exitoso!</h3>
+            <p id="success-details" style="font-size: 13px; color: #475569; margin-bottom: 20px; line-height: 1.5;"></p>
+            <button onclick="finishAndResetStore()" style="width: 100%; background: #000; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer;">Aceptar y Volver a la Tienda</button>
+        </div>
+
+    </div>
+</div>
+
+<style>
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+</style>
+<!-- Botón flotante del Chatbot -->
+<div id="chat-toggle-btn">
+    <i class="fa-solid fa-comments"></i>
+</div>
+
+<!-- Ventana del Chatbot -->
+<div id="chatbot-container">
+    <div class="chat-header">
+        <h4>Asistente de Estilo NOVA</h4>
+        <button id="close-chat-btn">&times;</button>
+    </div>
+    <div id="chat-messages">
+        <!-- Los mensajes aparecerán aquí dinámicamente -->
+    </div>
+    <div id="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Escribe tu respuesta...">
+        <button id="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+</div><!-- Botón flotante del Chatbot -->
+<div id="chat-toggle-btn">
+    <i class="fa-solid fa-comments"></i>
+</div>
+
+<!-- Ventana del Chatbot -->
+<div id="chatbot-container">
+    <div class="chat-header">
+        <h4>Asistente de Estilo NOVA</h4>
+        <button id="close-chat-btn">&times;</button>
+    </div>
+    <div id="chat-messages">
+        <!-- Los mensajes aparecerán aquí dinámicamente -->
+    </div>
+    <div id="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Escribe tu respuesta...">
+        <button id="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

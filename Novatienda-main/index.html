@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | NOVA Fashion Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="dark-mode.css" id="dark-mode-style" disabled>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html">NOVA</a></div>
+        <ul class="menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li class="dropdown">
+                <a href="hombre.html">Hombre</a>
+                <ul class="submenu">
+                    <li><a href="hombre-oversize.html">Oversize</a></li>
+                    <li><a href="hombre-baggy.html">Baggy</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="mujer.html">Mujer</a>
+                <ul class="submenu">
+                    <li><a href="mujer-vestidos.html">Vestidos</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="ofertas.html">Ofertas</a>
+                <ul class="submenu">
+                    <li><a href="ofertas.html#oferta-20">20%</a></li>
+                    <li><a href="ofertas.html#oferta-60">60%</a></li>
+                    <li><a href="ofertas.html#oferta-80">80%</a></li>
+                </ul>
+            </li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+        <div class="icons">
+            <i class="fa-solid fa-magnifying-glass" id="search-icon"></i>
+            <i class="fa-solid fa-user" id="user-icon"></i>
+            <i class="fa-solid fa-bag-shopping" id="cart-icon"></i>
+            <i class="fa-solid fa-moon" id="dark-mode-toggle"></i>
+        </div>
+    </nav>
+
+    <!-- Modal / Overlay de Búsqueda Estilo Nike (Unificado con tu ID search-container) -->
+    <div id="search-container" class="search-overlay" style="display: none;">
+        <div class="search-container">
+            <div class="search-header">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Buscar productos, marcas..." autocomplete="off">
+                    <button id="clear-search-btn" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <button id="search-close-btn" class="cancel-search">Cancelar</button>
+            </div>
+
+            <div class="search-body">
+                <!-- Términos de búsqueda populares / Categorías rápidas -->
+                <div class="search-section">
+                    <h3>Términos de búsqueda populares</h3>
+                    <div class="popular-tags">
+                        <span class="search-tag" data-query="baggy">Baggy</span>
+                        <span class="search-tag" data-query="oversize">Oversize</span>
+                        <span class="search-tag" data-query="vestidos">Vestidos</span>
+                        <span class="search-tag" data-query="ofertas">Ofertas</span>
+                        <span class="search-tag" data-query="hombre">Hombre</span>
+                        <span class="search-tag" data-query="mujer">Mujer</span>
+                    </div>
+                </div>
+
+                <!-- Búsquedas recientes -->
+                <div class="search-section" id="recent-searches-section">
+                    <div class="recent-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h3 style="margin: 0;">Búsquedas recientes</h3>
+                        <button id="clear-recent-btn" class="clear-recent" style="background: none; border: none; color: #757575; cursor: pointer; font-size: 13px;">Borrar</button>
+                    </div>
+                    <div id="recent-searches-list" class="recent-list">
+                        <!-- Se llenará dinámicamente con JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div id="no-results-message" style="display: none; text-align: center; padding: 60px 20px;">
+        <h2 style="font-size: 24px; color: #333; margin-bottom: 10px;">No se encontró nada</h2>
+        <p style="color: #666; font-size: 16px;">Lo sentimos, no hay productos disponibles con ese término o categoría.</p>
+    </div>
+
+    <!-- Hero Section Principal -->
+    <section class="hero-banner hero-zara">
+        <div class="hero-image-container">
+            <img src="./img/productos destacados/imagen principal.webp" alt="Nueva Colección" class="hero-img">
+        </div>
+        <div class="hero-content">
+            <h1>NUEVA COLECCIÓN</h1>
+            <p>Explora las tendencias que definen esta temporada. Estilo único para cada momento.</p>
+            <div class="hero-buttons">
+                <a href="hombre.html" class="hero-btn primary-btn">Ver Colección</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos Destacados -->
+    <section class="products-section">
+        <h2 class="section-title">Productos Destacados</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="product-img-holder">
+                    <img src="./img/productos destacados/sudadera jacquard.jpg" alt="Camisa Básica" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Camisa Básica</h3>
+                    <span class="product-price">$45.000</span>
+                    <button class="add-to-cart-btn">AGREGAR</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-holder"><img src="./img/productos destacados/sudadera hueso.jpg" alt="Sudadera Hueso" class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Sudadera Hueso</h3>
+                    <span class="product-price">$120.000</span>
+                    <button class="add-to-cart-btn">AGREGAR</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-holder"><img src="./img/productos destacados/sudadera gris.jpg" alt="Sudadera Gris" class="product-image"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Sudadera Gris</h3>
+                    <span class="product-price">$150.000</span>
+                    <button class="add-to-cart-btn">AGREGAR</button>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Compra por Colecciones / Categorías (Abajo) -->
+    <section class="categories-section">
+        <h2 class="section-title">Compra por Colección</h2>
+        <div class="categories-grid">
+            <a href="hombre.html" class="category-card">
+                <div class="category-img-holder">
+                    <img src="./img/productos destacados/sudadera hueso.jpg" alt="Hombre">
+                </div>
+                <h3>Hombre</h3>
+            </a>
+            <a href="mujer.html" class="category-card">
+                <div class="category-img-holder">
+                    <img src="./img/img mujer/VESTIDO CORTO.jpg" alt="Mujer">
+                </div>
+                <h3>Mujer</h3>
+            </a>
+            <a href="ofertas.html" class="category-card">
+                <div class="category-img-holder">
+                    <img src="./img/img ofertas/vestido1.jpg" alt="Ofertas">
+                </div>
+                <h3>Ofertas</h3>
+            </a>
+        </div>
+    </section>
+
+    <!-- Envíos y Garantías (Abajo) -->
+    <section class="features-section">
+        <div class="feature-box">
+            <i class="fa-solid fa-truck-fast"></i>
+            <div>
+                <h4>Envíos Seguros</h4>
+                <p>Envíos rápidos a toda Barranquilla y Colombia.</p>
+            </div>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+                <h4>Compra Protegida</h4>
+                <p>Garantía de cambios y transacciones seguras.</p>
+            </div>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-headset"></i>
+            <div>
+                <h4>Atención Personalizada</h4>
+                <p>Soporte vía WhatsApp para resolver tus dudas.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+        <h3>Tu Bolsa</h3>
+        <button id="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-body" id="cart-body">
+        <p>Tu bolsa está vacía.</p>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <ul class="footer-links">
+            <li><a href="hombre.html">Hombre</a></li>
+            <li><a href="mujer.html">Mujer</a></li>
+            <li><a href="ofertas.html">Ofertas</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+        
+        <div class="footer-contact">
+            <p>Barranquilla, Colombia | <a href="https://wa.me/573001234567" target="_blank">+57 300 123 4567</a></p>
+            <p>contacto@novafashion.com</p>
+        </div>
+
+        <div class="footer-social">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://wa.me/573001234567" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+
+        <p class="footer-text">&copy; 2026 NOVA Fashion Store. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<div id="login-modal" class="modal">
+    <div class="modal-content">
+        <span id="close-login" class="close">&times;</span>
+        <h2>BIENVENIDO A NOVA</h2>
+        <p>
+            Inicia sesión o si eres nuevo, regístrate para obtener más beneficios: realiza tus compras más rápido, guarda tus direcciones, haz seguimiento de tus pedidos, y más.
+        </p>
+        <button id="login-btn" class="add-to-cart-btn">INICIA SESIÓN O REGÍSTRATE</button>
+    </div>
+</div>
+
+<!-- Botón flotante del Chatbot -->
+<div id="chat-toggle-btn">
+    <i class="fa-solid fa-comments"></i>
+</div>
+
+<!-- Ventana del Chatbot -->
+<div id="chatbot-container">
+    <div class="chat-header">
+        <h4>Asistente de Estilo NOVA</h4>
+        <button id="close-chat-btn">&times;</button>
+    </div>
+    <div id="chat-messages">
+        <!-- Los mensajes aparecerán aquí dinámicamente -->
+    </div>
+    <div id="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Escribe tu respuesta...">
+        <button id="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+
+</div>
+</body>
+</html>

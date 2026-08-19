@@ -1,0 +1,159 @@
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Baggy | NOVA Fashion Store</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="dark-mode.css" id="dark-mode-style" disabled>
+    </head>
+    <body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo"><a href="index.html">NOVA</a></div>
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="hombre.html">Hombre</a>
+                    <ul class="submenu">
+                        <li><a href="hombre-oversize.html">Oversize</a></li>
+                        <li><a href="hombre-baggy.html">Baggy</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="mujer.html">Mujer</a>
+                    <ul class="submenu">
+                        <li><a href="mujer-vestidos.html">Vestidos</a></li>
+                    </ul>
+                </li>
+            <!-- Submenú Ofertas (CORREGIDO) -->
+    <li class="dropdown">
+        <a href="ofertas.html">Ofertas</a>
+        <ul class="submenu">
+            <li><a href="ofertas.html#oferta-20">20%</a></li>
+            <li><a href="ofertas.html#oferta-60">60%</a></li>
+            <li><a href="ofertas.html#oferta-80">80%</a></li>
+        </ul>
+    </li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+            <div class="icons">
+        <i class="fa-solid fa-magnifying-glass" id="search-icon"></i>
+        <i class="fa-solid fa-user" id="user-icon"></i>
+        <i class="fa-solid fa-bag-shopping" id="cart-icon"></i>
+        <i class="fa-solid fa-moon" id="dark-mode-toggle"></i>
+    </div>
+        </nav>
+    </header>
+
+    <div id="search-container">
+        <input type="text" id="search-input" placeholder="Buscar productos...">
+    </div>
+        
+
+    <main class="products-section">
+    
+        <h2 class="section-title">ROPA BAGGY</h2>
+        
+        <div class="products-grid">
+        
+            <div class="product-card">
+                <div class="product-img-holder">
+                    <img src="./img/img baggy/SHORTS BAGGY.webp" alt="Shorts Baggy" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">SHORTS BAGGY</h3>
+                    <span class="product-price">$90.000</span>
+                    <button class="add-to-cart-btn">Agregar a la bolsa</button>
+                </div>
+            </div>
+            
+            
+            <div class="product-card">
+                <div class="product-img-holder">
+                    <img src="./img/img baggy/BERMUDA BAGGY.webp" alt="Bermuda Baggy" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">BERMUDA BAGGY</h3>
+                    <span class="product-price">$75.000</span>
+                    <button class="add-to-cart-btn">Agregar a la bolsa</button>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img-holder">
+                    <img src="./img/img baggy/PANTALON BAGGY AZUL.webp" alt="pantalon baggy azul" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PANTALON BAGGY AZUL</h3>
+                    <span class="product-price">$130.000</span>
+                    <button class="add-to-cart-btn">Agregar a la bolsa</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <ul class="footer-links">
+                <li><a href="hombre.html">Hombre</a></li>
+                <li><a href="mujer.html">Mujer</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+            <div class="footer-contact">
+                <p>Barranquilla, Colombia | <a href="https://wa.me/573001234567" target="_blank">+57 300 123 4567</a></p>
+                <p>contacto@novafashion.com</p>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://wa.me/573001234567" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            <p class="footer-text">&copy; 2026 NOVA Fashion Store. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-login" class="close">&times;</span>
+            <h2>BIENVENIDO A NOVA</h2>
+            <p>
+                Inicia sesión o si eres nuevo, regístrate para obtener más beneficios: realiza tus compras más rápido, guarda tus direcciones, haz seguimiento de tus pedidos, y más.
+            </p>
+            <button id="login-btn" class="add-to-cart-btn">INICIA SESIÓN O REGÍSTRATE</button>
+        </div>
+    </div>
+    <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+        <h3>Tu Bolsa</h3>
+        <button id="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-body" id="cart-body">
+        <p>Tu bolsa está vacía.</p>
+    </div>
+</div><!-- Botón flotante del Chatbot -->
+<div id="chat-toggle-btn">
+    <i class="fa-solid fa-comments"></i>
+</div>
+
+<!-- Ventana del Chatbot -->
+<div id="chatbot-container">
+    <div class="chat-header">
+        <h4>Asistente de Estilo NOVA</h4>
+        <button id="close-chat-btn">&times;</button>
+    </div>
+    <div id="chat-messages">
+        <!-- Los mensajes aparecerán aquí dinámicamente -->
+    </div>
+    <div id="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Escribe tu respuesta...">
+        <button id="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+</div>
+   <script src="products.js"></script>
+<script src="app.js"></script>
+    </body>
+    </html>
